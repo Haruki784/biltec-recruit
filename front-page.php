@@ -121,7 +121,8 @@ $text = function ($name) {
     </section>
 
     <!-- ビルテックの強み -->
-    <section class="strength strength-typeA">
+    <?php // 2026-12-01：カルーセルをやめて3枚並べる（strength-typeB）。スライダー版は strength-typeA ?>
+    <section class="strength strength-typeB">
         <div class="container">
             <h2 class="heading-wrap heading-typeC heading-typeC--white">
                 <span class="heading-main js-lines"><?php echo esc_html(theme_pf('strength_heading')); ?></span>
@@ -130,18 +131,16 @@ $text = function ($name) {
             </h2>
             <p class="strength__lead js-fade"><?php echo $text('strength_lead'); ?></p>
         </div>
-        <div class="strength__slider splide js-fade" aria-label="<?php echo esc_attr(theme_pf('strength_heading')); ?>">
-            <div class="splide__track">
-                <ul class="splide__list">
-                    <?php for ($i = 1; $i <= 3; $i++) :
-                        $s = theme_pf('strength_' . $i); ?>
-                        <li class="splide__slide strength__item">
-                            <div class="strength__img"><?php echo theme_pf_image($s['image'], array('width' => 720, 'height' => 720)); ?></div>
-                            <p class="strength__title"><?php echo theme_pf_kses($s['title']); ?></p>
-                        </li>
-                    <?php endfor; ?>
-                </ul>
-            </div>
+        <div class="container">
+            <ul class="strength__items">
+                <?php for ($i = 1; $i <= 3; $i++) :
+                    $s = theme_pf('strength_' . $i); ?>
+                    <li class="strength__item js-fade<?php echo $i > 1 ? ' js-delay-' . ($i - 1) : ''; ?>">
+                        <div class="strength__img"><?php echo theme_pf_image($s['image'], array('width' => 720, 'height' => 720)); ?></div>
+                        <p class="strength__title"><?php echo theme_pf_kses($s['title']); ?></p>
+                    </li>
+                <?php endfor; ?>
+            </ul>
         </div>
         <div class="container strength__more js-fade">
             <a href="<?php echo esc_url(theme_pf_url(theme_pf('strength_btn_link'))); ?>" class="btn btn--white btn--m"><span class="btn__text"><?php echo esc_html(theme_pf('strength_btn_label')); ?></span><?php echo theme_chevron(); ?></a>

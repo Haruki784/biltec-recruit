@@ -114,6 +114,7 @@ CSS はすべて add.css 末尾の「ビルテック案件で追加したパー�
 | `footer footer-typeC` | 4列ナビ＋会社情報 | footer.php | - |
 | `message message-typeA` | 左画像／右 濃紺の代表メッセージ | front-page.php | - |
 | `strength strength-typeA` | 中央だけ明るいループスライダー（両サイド暗く） | front-page.php | add.js `initStrengthSlider()` |
+| `strength strength-typeB` | 青背景に強み3つを横並び（スライダーなし。SPは1列）。TOP はこちら | front-page.php | - |
 | `job job-typeA` | 募集職種の左右交互リスト（CPT job から自動） | snippet/job-list.php | - |
 | `interview-card` | インタビューカード（写真＋青帯キャッチ） | snippet/interview-card.php | - |
 | `interview interview-typeF` | 左パネル＋右にはみ出す自動スライダー＋「1 ── N」 | front-page.php | add.js `initInterviewSlider()` |
